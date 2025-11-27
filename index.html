@@ -189,7 +189,7 @@
                         setLastPos(prevPos => {
                             if (prevPos) {
                                 const dist = calculateDistance(prevPos.latitude, prevPos.longitude, latitude, longitude);
-                                if (dist > 5) {
+                                if (dist > 1) {
                                     setDistance(d => {
                                         const newDist = d + dist;
                                         // Award 30 points every 10m
@@ -205,10 +205,10 @@
                     },
                     (err) => {
                         console.error(err);
-                        setError("位置情報の取得に失敗しました。");
+                        setError("位置情報の取得に失敗しました。設定でブラウザの位置情報を許可してください。");
                         setIsTracking(false);
                     },
-                    { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+                    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
                 );
                 setWatchId(id);
             };
@@ -266,7 +266,17 @@
                 { q: "気仙沼市にある、氷の水族館の名前は？", options: ["アイスランド", "氷の美術館", "氷の水族館", "フローズンワールド"], a: 2 },
                 { q: "気仙沼市のゆるキャラ「ホヤぼーや」が持っている武器は？", options: ["カジキマグロの剣", "サンマの剣", "サメの剣", "海藻のムチ"], a: 1 },
                 { q: "気仙沼大島と本土を結ぶ橋の名前は？", options: ["気仙沼大橋", "鶴亀大橋", "大島大橋", "未来大橋"], a: 2 },
-                { q: "「おかえりモネ」の舞台となった気仙沼。主人公の職業は？", options: ["漁師", "気象予報士", "看護師", "公務員"], a: 1 }
+                { q: "「おかえりモネ」の舞台となった気仙沼。主人公の職業は？", options: ["漁師", "気象予報士", "看護師", "公務員"], a: 1 },
+                { q: "気仙沼港で水揚げされる主な魚は？", options: ["マグロ・カツオ", "サンマ・イワシ", "サケ・マス", "タイ・ヒラメ"], a: 0 },
+                { q: "気仙沼市の人口は約何人？（2023年時点）", options: ["約3万人", "約6万人", "約10万人", "約15万人"], a: 1 },
+                { q: "気仙沼市がある県は？", options: ["岩手県", "宮城県", "福島県", "青森県"], a: 1 },
+                { q: "気仙沼の伝統的な祭りは？", options: ["ねぶた祭り", "七夕祭り", "みなとまつり", "雪まつり"], a: 2 },
+                { q: "気仙沼湾の特徴は？", options: ["リアス式海岸", "砂浜海岸", "岩礁海岸", "干潟"], a: 0 },
+                { q: "気仙沼市の花は？", options: ["桜", "つつじ", "椿", "梅"], a: 2 },
+                { q: "気仙沼大島の別名は？", options: ["緑の島", "花の島", "鳥の島", "光の島"], a: 0 },
+                { q: "気仙沼市で有名な海産物加工品は？", options: ["かまぼこ", "ちくわ", "フカヒレスープ", "イクラ"], a: 2 },
+                { q: "気仙沼の冬の名物料理は？", options: ["ふぐ鍋", "牡蠣鍋", "あんこう鍋", "ほや鍋"], a: 2 },
+                { q: "気仙沼市の木は？", options: ["杉", "松", "椿", "桜"], a: 2 }
             ];
 
             const startQuiz = () => {
@@ -359,16 +369,16 @@
             }, [redeemed]);
 
             const shops = [
-                { id: 1, name: "気仙沼パン工房", desc: "クリームサンド 1個無料", cost: 150, img: "🍞" },
-                { id: 2, name: "海鮮丼屋 港町", desc: "お会計から10%OFF", cost: 250, img: "🐟" },
-                { id: 3, name: "カフェ K-Port", desc: "コーヒー1杯サービス", cost: 100, img: "☕" },
-                { id: 4, name: "ラーメン横丁 大漁", desc: "ラーメン1杯100円引き", cost: 120, img: "🍜" },
-                { id: 5, name: "文具の店 マリン", desc: "お買い物500円以上で5%OFF", cost: 80, img: "✏️" },
-                { id: 6, name: "スイーツ工房 海風", desc: "ケーキ1個無料", cost: 180, img: "🍰" },
-                { id: 7, name: "書店 ブックポート", desc: "本・雑誌10%OFF", cost: 90, img: "📚" },
-                { id: 8, name: "お土産処 大島", desc: "500円以上で100円引き", cost: 110, img: "🎁" },
-                { id: 9, name: "アイス屋 しおかぜ", desc: "ソフトクリーム50円引き", cost: 60, img: "🍦" },
-                { id: 10, name: "雑貨店 マーメイド", desc: "全品5%OFF", cost: 70, img: "🛍️" },
+                { id: 1, name: "気仙沼パン工房", desc: "クリームサンド 1個無料", cost: 75, img: "🍞" },
+                { id: 2, name: "海鮮丼屋 港町", desc: "お会計から10%OFF", cost: 125, img: "🐟" },
+                { id: 3, name: "カフェ K-Port", desc: "コーヒー1杯サービス", cost: 50, img: "☕" },
+                { id: 4, name: "ラーメン横丁 大漁", desc: "ラーメン1杯100円引き", cost: 60, img: "🍜" },
+                { id: 5, name: "文具の店 マリン", desc: "お買い物500円以上で5%OFF", cost: 40, img: "✏️" },
+                { id: 6, name: "スイーツ工房 海風", desc: "ケーキ1個無料", cost: 90, img: "🍰" },
+                { id: 7, name: "書店 ブックポート", desc: "本・雑誌10%OFF", cost: 45, img: "📚" },
+                { id: 8, name: "お土産処 大島", desc: "500円以上で100円引き", cost: 55, img: "🎁" },
+                { id: 9, name: "アイス屋 しおかぜ", desc: "ソフトクリーム50円引き", cost: 30, img: "🍦" },
+                { id: 10, name: "雑貨店 マーメイド", desc: "全品5%OFF", cost: 35, img: "🛍️" },
             ];
 
             const initiateRedemption = (shop) => {
